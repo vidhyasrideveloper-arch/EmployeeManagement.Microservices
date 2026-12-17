@@ -1,0 +1,38 @@
+
+name: Employee Management Microservices CI
+
+on: push
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Find Solution
+        shell: bash
+        run: |
+          SOLUTION=$(find . -maxdepth 4 -type f \( -name "*.sln" -o -name "*.slnx" \) | head -n 1)
+          if [ -z "$SOLUTION" ]; then
+            echo "Solution file not found"
+            exit 1
+          fi
+          echo "SOLUTION=$SOLUTION" >> "$GITHUB_ENV"
+          echo "Found solution: $SOLUTION"
+
+      - name: Restore NuGet Packages
+        run: dotnet restore "$SOLUTION"
+
+      - name: Build Solution
+        run: dotnet build "$SOLUTION" -c Release --no-restore
+
+      - name: Run Unit and Integration Tests
+        run: dotnet test "$SOLUTION" -c Release --no-build
