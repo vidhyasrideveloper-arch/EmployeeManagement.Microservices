@@ -136,7 +136,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
 var app = builder.Build();
 
-// Apply EF Core migrations for relational SQL Server connections in Development and Production
+// Apply EF Core migrations for relational SQL Server connections without blocking startup if unreachable
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 if (!string.IsNullOrWhiteSpace(connectionString) &&
     !connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase))
@@ -147,17 +147,23 @@ if (!string.IsNullOrWhiteSpace(connectionString) &&
 
     if (dbContext.Database.IsRelational())
     {
-        for (var attempt = 1; attempt <= 10; attempt++)
+        const int maxAttempts = 5;
+        for (var attempt = 1; attempt <= maxAttempts; attempt++)
         {
             try
             {
                 dbContext.Database.Migrate();
+                logger.LogInformation("Database migration succeeded for Project.API.");
                 break;
             }
-            catch (Exception ex) when (attempt < 10)
+            catch (Exception ex) when (attempt < maxAttempts)
             {
-                logger.LogWarning(ex, "Waiting for SQL Server to become ready (attempt {Attempt}/10)...", attempt);
+                logger.LogWarning(ex, "Waiting for SQL Server to become ready (attempt {Attempt}/{MaxAttempts})...", attempt, maxAttempts);
                 Thread.Sleep(TimeSpan.FromSeconds(3));
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Database migration failed for Project.API after {MaxAttempts} attempts. Check ConnectionStrings__DefaultConnection and firewall rules.", maxAttempts);
             }
         }
     }
@@ -177,12 +183,54 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/health", (ILogger<Program> logger) =>
 {
-    success = true,
-    service = "Project.API",
-    status = "Running"
-})).AllowAnonymous().ExcludeFromDescription();
+    logger.LogInformation("Health check requested for Project.API.");
+    return Results.Ok(new
+    {
+        success = true,
+        service = "Project.API",
+        status = "Running"
+    });
+}).AllowAnonymous().ExcludeFromDescription();
+
+app.MapGet("/health/db", async (ProjectDbContext dbContext, ILogger<Program> logger, CancellationToken cancellationToken) =>
+{
+    try
+    {
+        var canConnect = await dbContext.Database.CanConnectAsync(cancellationToken);
+        if (!canConnect)
+        {
+            logger.LogWarning("Project.API database health check returned false.");
+            return Results.Json(new
+            {
+                success = false,
+                service = "Project.API",
+                database = "Disconnected",
+                error = "Unable to connect to SQL Server."
+            }, statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        logger.LogInformation("Project.API database health check succeeded.");
+        return Results.Ok(new
+        {
+            success = true,
+            service = "Project.API",
+            database = "Connected"
+        });
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Project.API database health check failed: {Message}", ex.Message);
+        return Results.Json(new
+        {
+            success = false,
+            service = "Project.API",
+            database = "Disconnected",
+            error = ex.Message
+        }, statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+}).AllowAnonymous().ExcludeFromDescription();
 
 app.MapControllers();
 

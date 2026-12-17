@@ -138,12 +138,16 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/health", (ILogger<Program> logger) =>
 {
-    success = true,
-    service = "Notification.API",
-    status = "Running"
-})).AllowAnonymous().ExcludeFromDescription();
+    logger.LogInformation("Health check requested for Notification.API.");
+    return Results.Ok(new
+    {
+        success = true,
+        service = "Notification.API",
+        status = "Running"
+    });
+}).AllowAnonymous().ExcludeFromDescription();
 
 app.MapControllers();
 

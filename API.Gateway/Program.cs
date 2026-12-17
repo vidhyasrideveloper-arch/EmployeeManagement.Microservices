@@ -159,12 +159,16 @@ app.UseAuthorization();
 app.MapGet("/", () => "API Gateway is Running")
     .ExcludeFromDescription();
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/health", (ILogger<Program> logger) =>
 {
-    success = true,
-    service = "API.Gateway",
-    status = "Running"
-})).AllowAnonymous().ExcludeFromDescription();
+    logger.LogInformation("Health check requested for API.Gateway.");
+    return Results.Ok(new
+    {
+        success = true,
+        service = "API.Gateway",
+        status = "Running"
+    });
+}).AllowAnonymous().ExcludeFromDescription();
 
 app.MapReverseProxy(proxyPipeline =>
 {
