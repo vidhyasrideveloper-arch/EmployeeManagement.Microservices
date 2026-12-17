@@ -119,6 +119,10 @@ jobs:
             echo "::error::GitHub Secret DOCKERHUB_TOKEN is not set."
             exit 1
           fi
+          if [[ "$DOCKERHUB_TOKEN" =~ [[:space:]] ]]; then
+            echo "::error::DOCKERHUB_TOKEN contains whitespace or newlines. Re-copy the token cleanly."
+            exit 1
+          fi
           if ! [[ "$DOCKERHUB_USERNAME" =~ ^[a-z0-9]{4,30}$ ]]; then
             echo "::error::DOCKERHUB_USERNAME must be lowercase alphanumeric with no spaces or @ (e.g. vidhygunasekar)."
             exit 1
