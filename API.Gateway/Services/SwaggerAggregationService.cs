@@ -46,21 +46,27 @@ public sealed class SwaggerAggregationService
             ["version"] = "v1"
         };
 
-        foreach (var endpoint in _endPoints.CurrentValue)
-        {
-            foreach (var config in endpoint.Config)
+        var fetchTasks = _endPoints.CurrentValue
+            .SelectMany(endpoint => endpoint.Config.Select(config => new
             {
-                var target = ResolveTarget(endpoint, config);
-                if (target is null)
-                {
-                    continue;
-                }
+                Endpoint = endpoint,
+                Config = config,
+                Target = ResolveTarget(endpoint, config)
+            }))
+            .Where(item => item.Target is not null)
+            .Select(async item =>
+            {
+                var (doc, _) = await FetchDocumentAsync(item.Target!.SwaggerUrl, cancellationToken);
+                return (item.Target.RoutePrefix, Document: doc);
+            })
+            .ToList();
 
-                var (downstreamDoc, _) = await FetchDocumentAsync(target.SwaggerUrl, cancellationToken);
-                if (downstreamDoc is not null)
-                {
-                    MergeDocument(aggregatedDoc, downstreamDoc, target.RoutePrefix);
-                }
+        var results = await Task.WhenAll(fetchTasks);
+        foreach (var (routePrefix, downstreamDoc) in results)
+        {
+            if (downstreamDoc is not null)
+            {
+                MergeDocument(aggregatedDoc, downstreamDoc, routePrefix);
             }
         }
 
@@ -106,6 +112,11 @@ public sealed class SwaggerAggregationService
             ["paths"] = new JsonObject(),
             ["components"] = new JsonObject()
         };
+
+        if (downstreamDoc["security"] is JsonNode securityNode)
+        {
+            serviceDoc["security"] = securityNode.DeepClone();
+        }
 
         MergeDocument(serviceDoc, downstreamDoc, target.RoutePrefix);
         return (true, serviceDoc.ToJsonString(SerializerOptions), null);
