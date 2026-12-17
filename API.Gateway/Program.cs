@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Serilog;
 using System.Text;
+using Yarp.ReverseProxy.Forwarder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -142,7 +143,7 @@ var app = builder.Build();
 // 9. Middleware
 app.UseForwardedHeaders();
 
-app.UseCommonMiddleware();
+app.UseCommonMiddleware("API-Gateway");
 
 app.UseHttpsRedirection();
 
@@ -158,6 +159,36 @@ app.UseAuthorization();
 app.MapGet("/", () => "API Gateway is Running")
     .ExcludeFromDescription();
 
-app.MapReverseProxy();
+app.MapGet("/health", () => Results.Ok(new
+{
+    success = true,
+    service = "API.Gateway",
+    status = "Running"
+})).AllowAnonymous().ExcludeFromDescription();
+
+app.MapReverseProxy(proxyPipeline =>
+{
+    proxyPipeline.Use(async (context, next) =>
+    {
+        await next();
+
+        var proxyFeature = context.Features.Get<Yarp.ReverseProxy.Model.IReverseProxyFeature>();
+        var destinationAddress = proxyFeature?.ProxiedDestination?.Model.Config.Address ?? "unknown";
+        var errorFeature = context.Features.Get<IForwarderErrorFeature>();
+
+        if (errorFeature is not null)
+        {
+            var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+            logger.LogError(
+                errorFeature.Exception,
+                "YARP proxy error for {Method} {RequestPath} -> {DestinationAddress}. Error: {ForwarderError}, StatusCode: {StatusCode}",
+                context.Request.Method,
+                context.Request.Path.Value,
+                destinationAddress,
+                errorFeature.Error,
+                context.Response.StatusCode);
+        }
+    });
+});
 
 app.Run();

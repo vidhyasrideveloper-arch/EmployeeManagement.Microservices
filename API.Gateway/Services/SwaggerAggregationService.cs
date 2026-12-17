@@ -56,7 +56,7 @@ public sealed class SwaggerAggregationService
                     continue;
                 }
 
-                var downstreamDoc = await FetchDocumentAsync(target.SwaggerUrl, cancellationToken);
+                var (downstreamDoc, _) = await FetchDocumentAsync(target.SwaggerUrl, cancellationToken);
                 if (downstreamDoc is not null)
                 {
                     MergeDocument(aggregatedDoc, downstreamDoc, target.RoutePrefix);
@@ -89,10 +89,10 @@ public sealed class SwaggerAggregationService
             return (true, null, $"Unable to resolve YARP destination for '{endpoint.Name}'.");
         }
 
-        var downstreamDoc = await FetchDocumentAsync(target.SwaggerUrl, cancellationToken);
+        var (downstreamDoc, failureReason) = await FetchDocumentAsync(target.SwaggerUrl, cancellationToken);
         if (downstreamDoc is null)
         {
-            return (true, null, $"Unable to fetch Swagger document from '{target.SwaggerUrl}'. Ensure {endpoint.Name} is running.");
+            return (true, null, $"Unable to fetch Swagger document from '{target.SwaggerUrl}' ({failureReason ?? "request failed"}). Ensure {endpoint.Name} is running.");
         }
 
         var serviceDoc = new JsonObject
@@ -186,18 +186,62 @@ public sealed class SwaggerAggregationService
         return JsonNode.Parse(writerBuffer.ToString())?.AsObject() ?? new JsonObject();
     }
 
-    private async Task<JsonObject?> FetchDocumentAsync(string url, CancellationToken cancellationToken)
+    private async Task<(JsonObject? Document, string? FailureReason)> FetchDocumentAsync(
+        string url,
+        CancellationToken cancellationToken)
     {
         try
         {
             var client = _httpClientFactory.CreateClient(HttpClientName);
-            var json = await client.GetStringAsync(url, cancellationToken);
-            return JsonNode.Parse(json)?.AsObject();
+            _logger.LogInformation("Fetching downstream Swagger JSON from {SwaggerUrl}", url);
+
+            using var response = await client.GetAsync(url, cancellationToken);
+            var statusCode = (int)response.StatusCode;
+
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogWarning(
+                    "Downstream Swagger request to {SwaggerUrl} returned HTTP {StatusCode} ({ReasonPhrase})",
+                    url,
+                    statusCode,
+                    response.ReasonPhrase);
+
+                return (null, $"HTTP {statusCode} {response.ReasonPhrase}".Trim());
+            }
+
+            var json = await response.Content.ReadAsStringAsync(cancellationToken);
+            var parsed = JsonNode.Parse(json)?.AsObject();
+            if (parsed is null)
+            {
+                _logger.LogWarning("Downstream Swagger JSON from {SwaggerUrl} was empty or not a JSON object", url);
+                return (null, "Invalid OpenAPI JSON payload");
+            }
+
+            _logger.LogInformation(
+                "Fetched downstream Swagger JSON from {SwaggerUrl} with HTTP {StatusCode}",
+                url,
+                statusCode);
+
+            return (parsed, null);
+        }
+        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            _logger.LogWarning(ex, "Downstream Swagger request timed out for {SwaggerUrl}", url);
+            return (null, "Request timed out");
+        }
+        catch (HttpRequestException ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Downstream Swagger connection/TLS/DNS failure for {SwaggerUrl}: {ErrorMessage}",
+                url,
+                ex.Message);
+            return (null, ex.Message);
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to fetch downstream Swagger JSON from {SwaggerUrl}", url);
-            return null;
+            return (null, ex.Message);
         }
     }
 

@@ -1,5 +1,6 @@
-﻿
+
 using System.Diagnostics;
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
@@ -9,13 +10,25 @@ namespace Common.Middleware.Logging
     {
         private readonly RequestDelegate _next;
         private readonly ILogger<RequestLoggingMiddleware> _logger;
+        private readonly string _applicationName;
 
         public RequestLoggingMiddleware(
             RequestDelegate next,
             ILogger<RequestLoggingMiddleware> logger)
+            : this(next, logger, null)
+        {
+        }
+
+        public RequestLoggingMiddleware(
+            RequestDelegate next,
+            ILogger<RequestLoggingMiddleware> logger,
+            string? applicationName)
         {
             _next = next;
             _logger = logger;
+            _applicationName = string.IsNullOrWhiteSpace(applicationName)
+                ? Assembly.GetEntryAssembly()?.GetName().Name ?? "Unknown"
+                : applicationName;
         }
 
         public async Task InvokeAsync(HttpContext context)
@@ -41,7 +54,7 @@ HTTP REQUEST
 ============================================================
 Timestamp       : {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss.fff zzz}
 Level           : INFORMATION
-Application     : Employee.API
+Application     : {_applicationName}
 Environment     : {environment}
 
 Method          : {method}
@@ -66,7 +79,7 @@ HTTP RESPONSE
 ============================================================
 Timestamp       : {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss.fff zzz}
 Level           : INFORMATION
-Application     : Employee.API
+Application     : {_applicationName}
 
 Method          : {method}
 URL             : {path}

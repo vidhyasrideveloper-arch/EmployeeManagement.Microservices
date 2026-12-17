@@ -222,6 +222,13 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGet("/health", () => Results.Ok(new
+{
+    success = true,
+    service = "Employee.API",
+    status = "Running"
+})).AllowAnonymous().ExcludeFromDescription();
+
 app.MapControllers();
 
 app.Run();
