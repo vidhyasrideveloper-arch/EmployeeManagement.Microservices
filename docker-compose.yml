@@ -6,7 +6,7 @@ services:
       - sqlserver_data:/var/opt/mssql
 
   employee.api:
-    image: ${DOCKER_REGISTRY-}employeeapi
+    image: ${DOCKER_REGISTRY:-vidhygunasekar}/employee-api:latest
     build:
       context: .
       dockerfile: Employee.API/Dockerfile
@@ -14,7 +14,7 @@ services:
       - sqlserver
 
   department.api:
-    image: ${DOCKER_REGISTRY-}departmentapi
+    image: ${DOCKER_REGISTRY:-vidhygunasekar}/department-api:latest
     build:
       context: .
       dockerfile: Department.API/Dockerfile
@@ -23,7 +23,7 @@ services:
 
 
   project.api:
-    image: ${DOCKER_REGISTRY-}projectapi
+    image: ${DOCKER_REGISTRY:-vidhygunasekar}/project-api:latest
     build:
       context: .
       dockerfile: Project.API/Dockerfile
@@ -31,13 +31,13 @@ services:
       - sqlserver
 
   notification.api:
-    image: ${DOCKER_REGISTRY-}notificationapi
+    image: ${DOCKER_REGISTRY:-vidhygunasekar}/notification-api:latest
     build:
       context: .
       dockerfile: Notification.API/Dockerfile
 
   api.gateway:
-    image: ${DOCKER_REGISTRY-}apigateway
+    image: ${DOCKER_REGISTRY:-vidhygunasekar}/api-gateway:latest
     build:
       context: .
       dockerfile: API.Gateway/Dockerfile

@@ -18,7 +18,7 @@ public static class SwaggerAggregationExtensions
 
         services.AddHttpClient(SwaggerAggregationService.HttpClientName, client =>
         {
-            client.Timeout = TimeSpan.FromSeconds(10);
+            client.Timeout = TimeSpan.FromSeconds(45);
         });
 
         services.AddTransient<SwaggerAggregationService>();
@@ -69,6 +69,10 @@ public static class SwaggerAggregationExtensions
             options.SwaggerEndpoint(
                 "/swagger/aggregated/v1/swagger.json",
                 "API Gateway (Aggregated) v1");
+
+            options.SwaggerEndpoint(
+                "/swagger/v1/swagger.json",
+                "API Gateway v1");
 
             foreach (var endpoint in endPoints)
             {

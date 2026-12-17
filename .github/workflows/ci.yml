@@ -79,3 +79,49 @@ jobs:
         env:
           TEST_SQL_CONNECTION_TEMPLATE: "Server=localhost,1433;Database={0};User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;"
         run: dotnet test EmployeeManagement.IntegrationTests/EmployeeManagement.IntegrationTests.csproj -c Release --no-build --verbosity normal
+
+  docker-build-and-push:
+    name: Build & Push Docker Image (${{ matrix.image }})
+    needs: build-and-test
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: employee-api
+            dockerfile: Employee.API/Dockerfile
+          - image: department-api
+            dockerfile: Department.API/Dockerfile
+          - image: project-api
+            dockerfile: Project.API/Dockerfile
+          - image: notification-api
+            dockerfile: Notification.API/Dockerfile
+          - image: api-gateway
+            dockerfile: API.Gateway/Dockerfile
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push ${{ matrix.image }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.image }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.image }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

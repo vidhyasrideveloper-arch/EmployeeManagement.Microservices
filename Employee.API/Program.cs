@@ -10,6 +10,7 @@ using Employee.API.Repositories;
 using Employee.API.Services;
 using Employee.API.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -17,6 +18,13 @@ using System.Text;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Bind to Render's assigned PORT when present
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
 // Read JWT settings
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 
@@ -161,19 +169,30 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 var app = builder.Build();
 
 
 //app.UseMiddleware<GlobalExceptionMiddleware>();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// Apply EF Core migrations for relational SQL Server connections in Development and Production
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (!string.IsNullOrWhiteSpace(connectionString) &&
+    !connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase))
 {
-    using (var scope = app.Services.CreateScope())
-    {
-        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
+    if (dbContext.Database.IsRelational())
+    {
         for (var attempt = 1; attempt <= 10; attempt++)
         {
             try
@@ -188,12 +207,15 @@ if (app.Environment.IsDevelopment())
             }
         }
     }
-
-    app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
-   
 }
+
+app.UseForwardedHeaders();
+
+// Configure the HTTP request pipeline in Development and Production.
+app.MapOpenApi();
+app.UseSwagger();
+app.UseSwaggerUI();
+
 app.UseCommonMiddleware();
 app.UseHttpsRedirection();
 
