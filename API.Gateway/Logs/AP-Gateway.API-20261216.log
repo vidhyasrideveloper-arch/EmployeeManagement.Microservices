@@ -1,0 +1,180 @@
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.006 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Using an in-memory repository. Keys will not be persisted to storage.
+Properties      : {"EventId":{"Id":50,"Name":"UsingInMemoryRepository"},"SourceContext":"Microsoft.AspNetCore.DataProtection.Repositories.EphemeralXmlRepository"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.092 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+Properties      : {"EventId":{"Id":59,"Name":"UsingEphemeralKeyRepository"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.135 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Loading proxy data from config.
+Properties      : {"EventId":{"Id":1,"Name":"ApplyProxyConfig"},"SourceContext":"Yarp.ReverseProxy.Configuration.ConfigProvider.ConfigurationConfigProvider"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.258 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Creating key {9fbff7bb-832e-4ab8-828a-be30acf32345} with creation date 2026-12-16 03:47:10Z, activation date 2026-12-16 03:47:10Z, and expiration date 2027-03-16 03:47:10Z.
+Properties      : {"EventId":{"Id":58,"Name":"CreatingKey"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.288 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : No XML encryptor configured. Key {9fbff7bb-832e-4ab8-828a-be30acf32345} may be persisted to storage in unencrypted form.
+Properties      : {"EventId":{"Id":35,"Name":"NoXMLEncryptorConfiguredKeyMayBePersistedToStorageInUnencryptedForm"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.647 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Now listening on: http://[::]:8080
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.662 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.669 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:10.673 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Content root path: /app
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:01.644 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Using an in-memory repository. Keys will not be persisted to storage.
+Properties      : {"EventId":{"Id":50,"Name":"UsingInMemoryRepository"},"SourceContext":"Microsoft.AspNetCore.DataProtection.Repositories.EphemeralXmlRepository"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:01.828 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+Properties      : {"EventId":{"Id":59,"Name":"UsingEphemeralKeyRepository"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:01.886 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Loading proxy data from config.
+Properties      : {"EventId":{"Id":1,"Name":"ApplyProxyConfig"},"SourceContext":"Yarp.ReverseProxy.Configuration.ConfigProvider.ConfigurationConfigProvider"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.044 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Creating key {6a9aaef9-9dfc-4bf0-9458-0655f8e03392} with creation date 2026-12-16 08:05:02Z, activation date 2026-12-16 08:05:02Z, and expiration date 2027-03-16 08:05:02Z.
+Properties      : {"EventId":{"Id":58,"Name":"CreatingKey"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.077 +00:00
+Level           : WRN
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : No XML encryptor configured. Key {6a9aaef9-9dfc-4bf0-9458-0655f8e03392} may be persisted to storage in unencrypted form.
+Properties      : {"EventId":{"Id":35,"Name":"NoXMLEncryptorConfiguredKeyMayBePersistedToStorageInUnencryptedForm"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.399 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Now listening on: http://[::]:8080
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.406 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.408 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:02.411 +00:00
+Level           : INF
+Application     : AP-Gateway.API
+Environment     : Development
+Message         : Content root path: /app
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================

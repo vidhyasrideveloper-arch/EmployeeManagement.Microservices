@@ -1,0 +1,54 @@
+services:
+  sqlserver:
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Your_Strong_Password123!
+    ports:
+      - "1433:1433"
+
+  employee.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=EmployeeManagementDb;User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;
+      - RabbitMQ__HostName=host.docker.internal
+    ports:
+      - "8080:8080"
+
+  department.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=DepartmentDb;User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;
+    ports:
+      - "8082:8080"
+
+  project.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ProjectDatabase;User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;
+    ports:
+      - "8084:8080"
+
+  notification.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - RabbitMQ__HostName=host.docker.internal
+    ports:
+      - "8086:8080"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+
+  api.gateway:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ReverseProxy__Clusters__employee-cluster__Destinations__destination1__Address=http://employee.api:8080/
+      - ReverseProxy__Clusters__department-cluster__Destinations__destination1__Address=http://department.api:8080/
+      - ReverseProxy__Clusters__project-cluster__Destinations__destination1__Address=http://project.api:8080/
+      - ReverseProxy__Clusters__notification-cluster__Destinations__destination1__Address=http://notification.api:8080/
+    ports:
+      - "8088:8080"

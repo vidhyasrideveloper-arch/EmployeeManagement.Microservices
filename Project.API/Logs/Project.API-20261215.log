@@ -1,0 +1,1042 @@
+
+============================================================
+Timestamp       : 2026-12-15 11:11:32.658 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0002-fa00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:32.658 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0002-fd00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:32.864 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 212.2093ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0002-fd00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:32.927 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/_vs/browserLink - 200 null text/javascript; charset=UTF-8 281.2524ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0002-fa00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:32.980 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:33.176 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 11:11:33.169 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : https://localhost:44347/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 3bfbb3032ada3867e40f4d07183326d7
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:33.199 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:33.230 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:33.231 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 11:11:33.230 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 76 ms
+TraceId         : 3bfbb3032ada3867e40f4d07183326d7
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:33.237 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 255.8337ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000008-0007-fa00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:44.496 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/api/v1/Project/GetAll - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:44.518 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 11:11:44.518 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : https://localhost:44347/api/v1/Project/GetAll
+Client IP       : ::1
+TraceId         : 2bf4a2b9137b9a894bfc5d9dde1fbc76
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:44.519 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'Project.API.Controllers.ProjectController.GetAll (Project.API)'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:44.566 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Route matched with {action = "GetAll", controller = "Project"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Project.API.Controllers.ProjectController (Project.API).
+Properties      : {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"232e62fd-07cb-4e35-bdcd-d0a6d7a9634a","ActionName":"Project.API.Controllers.ProjectController.GetAll (Project.API)","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:11:44.883 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : GetAll started
+Properties      : {"SourceContext":"Project.API.Controllers.ProjectController","ActionId":"232e62fd-07cb-4e35-bdcd-d0a6d7a9634a","ActionName":"Project.API.Controllers.ProjectController.GetAll (Project.API)","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:01.936 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed DbCommand (77ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[ProjectId], [p].[Description], [p].[EndDate], [p].[ProjectName], [p].[StartDate], [p].[Status]
+FROM [projectModels] AS [p]
+Properties      : {"EventId":{"Id":20101,"Name":"Microsoft.EntityFrameworkCore.Database.Command.CommandExecuted"},"SourceContext":"Microsoft.EntityFrameworkCore.Database.Command","ActionId":"232e62fd-07cb-4e35-bdcd-d0a6d7a9634a","ActionName":"Project.API.Controllers.ProjectController.GetAll (Project.API)","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:01.998 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[Project.API.Models.ProjectModel, Project.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Project.API.DTOs.ProjectResponseDto, Project.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+Properties      : {"EventId":{"Id":1,"Name":"ObjectResultExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor","ActionId":"232e62fd-07cb-4e35-bdcd-d0a6d7a9634a","ActionName":"Project.API.Controllers.ProjectController.GetAll (Project.API)","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:02.029 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed action Project.API.Controllers.ProjectController.GetAll (Project.API) in 17456.0028ms
+Properties      : {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:02.030 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'Project.API.Controllers.ProjectController.GetAll (Project.API)'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:02.031 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 11:12:02.031 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /api/v1/Project/GetAll
+HTTP Status     : 200
+Duration        : 17513 ms
+TraceId         : 2bf4a2b9137b9a894bfc5d9dde1fbc76
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 11:12:02.044 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/api/v1/Project/GetAll - 200 null application/json; charset=utf-8 17548.8513ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0004-f300-b63f-84710c7967bb","RequestPath":"/api/v1/Project/GetAll"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:46.376 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000001b-0003-ff00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:46.368 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0003-f800-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:46.641 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 284.9944ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0003-f800-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:46.713 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/_vs/browserLink - 200 null text/javascript; charset=UTF-8 365.4781ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000001b-0003-ff00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:46.825 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44347/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:47.030 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 12:47:47.026 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : https://localhost:44347/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : af4c56cf39a8b61f923f16dc1afb56d8
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:47.050 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:47.079 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:47.081 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 12:47:47.079 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 63 ms
+TraceId         : af4c56cf39a8b61f923f16dc1afb56d8
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 12:47:47.088 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44347/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 262.9314ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000001d-0003-ff00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:20.604 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Now listening on: http://localhost:5205
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:20.660 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:20.661 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:20.661 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Content root path: C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Project.API
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.332 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.415 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:07:54.407 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 9aa18403d894e6bb45995f30b548b59a
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.419 +05:30
+Level           : WRN
+Application     : Project.API
+Environment     : Development
+Message         : Failed to determine the https port for redirect.
+Properties      : {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.424 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.622 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.622 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:07:54.622 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 217 ms
+TraceId         : 9aa18403d894e6bb45995f30b548b59a
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:54.624 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 293.6906ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF4:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF4"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.290 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.292 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:07:55.292 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 376b51dd1c353378d67ff040d097c27f
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.292 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.296 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.296 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:07:55.296 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 4 ms
+TraceId         : 376b51dd1c353378d67ff040d097c27f
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.297 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 6.9981ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.435 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.437 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:07:55.437 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 648e7cd1af60297a9d024646f6b29b64
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.437 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.439 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.439 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:07:55.439 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 2 ms
+TraceId         : 648e7cd1af60297a9d024646f6b29b64
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:07:55.439 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 4.0334ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.931 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.932 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:08:25.932 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 7dcf9d07f26239c876e5aa4a9093d6b4
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.932 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.940 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.941 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:08:25.941 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 9 ms
+TraceId         : 7dcf9d07f26239c876e5aa4a9093d6b4
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:08:25.945 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 13.9487ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF5:00000003","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF5"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.052 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.052 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:10:29.052 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 124d0277fb6515cf2acce9d89a99ed87
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.053 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.070 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.071 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:10:29.071 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 18 ms
+TraceId         : 124d0277fb6515cf2acce9d89a99ed87
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:10:29.071 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 19.7354ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF6:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF6"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.029 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.030 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:12:37.030 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : 06792f48be3ae25dc13f9977576ab814
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.030 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.032 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.032 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:12:37.032 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 2 ms
+TraceId         : 06792f48be3ae25dc13f9977576ab814
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:37.032 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 3.327ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF7:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.767 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.768 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-15 15:12:48.768 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5205/swagger/v1/swagger.json
+Client IP       : ::1
+TraceId         : d3a692fd795027474deb18ba80ee0f62
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.768 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.771 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/{documentName}/swagger.{extension:regex(^(json|ya?ml)$)}'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.771 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-15 15:12:48.771 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/v1/swagger.json
+HTTP Status     : 200
+Duration        : 3 ms
+TraceId         : d3a692fd795027474deb18ba80ee0f62
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-15 15:12:48.771 +05:30
+Level           : INF
+Application     : Project.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5205/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 3.9809ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQQHSC3DPF7:00000002","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQQHSC3DPF7"}
+
+============================================================

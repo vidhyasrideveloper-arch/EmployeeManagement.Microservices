@@ -1,0 +1,51 @@
+services:
+  
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  employee.api:
+    image: ${DOCKER_REGISTRY-}employeeapi
+    build:
+      context: .
+      dockerfile: Employee.API/Dockerfile
+    depends_on:
+      - sqlserver
+
+  department.api:
+    image: ${DOCKER_REGISTRY-}departmentapi
+    build:
+      context: .
+      dockerfile: Department.API/Dockerfile
+    depends_on:
+      - sqlserver
+
+
+  project.api:
+    image: ${DOCKER_REGISTRY-}projectapi
+    build:
+      context: .
+      dockerfile: Project.API/Dockerfile
+    depends_on:
+      - sqlserver
+
+  notification.api:
+    image: ${DOCKER_REGISTRY-}notificationapi
+    build:
+      context: .
+      dockerfile: Notification.API/Dockerfile
+
+  api.gateway:
+    image: ${DOCKER_REGISTRY-}apigateway
+    build:
+      context: .
+      dockerfile: API.Gateway/Dockerfile
+    depends_on:
+      - employee.api
+      - department.api
+      - project.api
+      - notification.api
+
+volumes:
+  sqlserver_data:

@@ -1,0 +1,1412 @@
+
+============================================================
+Timestamp       : 2026-12-16 18:25:20.761 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : User profile is available. Using 'C:\Users\vidhy\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+Properties      : {"EventId":{"Id":63,"Name":"UsingProfileAsKeyRepositoryWithDPAPI"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:21.022 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Loading proxy data from config.
+Properties      : {"EventId":{"Id":1,"Name":"ApplyProxyConfig"},"SourceContext":"Yarp.ReverseProxy.Configuration.ConfigProvider.ConfigurationConfigProvider"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:21.886 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Now listening on: http://localhost:5142
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:21.912 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : No action descriptors found. This may indicate an incorrectly configured application or missing application parts. To learn more, visit https://aka.ms/aspnet/mvc/app-parts
+Properties      : {"EventId":{"Id":1,"Name":"NoActionDescriptors"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.DefaultActionDescriptorCollectionProvider"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:22.221 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:22.247 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:22.264 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Content root path: C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:23.708 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000001","RequestPath":"/swagger","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.271 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:24.257 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger
+Client IP       : ::1
+TraceId         : 7030d7318f8e0693f6a216e00e7a27fb
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000001","RequestPath":"/swagger","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.305 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to determine the https port for redirect.
+Properties      : {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNQREFC9NQ66:00000001","RequestPath":"/swagger","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.371 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:24.371 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger
+HTTP Status     : 301
+Duration        : 117 ms
+TraceId         : 7030d7318f8e0693f6a216e00e7a27fb
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000001","RequestPath":"/swagger","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.421 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger - 301 null null 736.4475ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000001","RequestPath":"/swagger","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.474 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/index.html - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000002","RequestPath":"/swagger/index.html","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.528 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:24.528 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/index.html
+Client IP       : ::1
+TraceId         : 3e433571f608c5c2f9d3423299d051c0
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000002","RequestPath":"/swagger/index.html","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.842 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:24.841 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/index.html
+HTTP Status     : 200
+Duration        : 313 ms
+TraceId         : 3e433571f608c5c2f9d3423299d051c0
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000002","RequestPath":"/swagger/index.html","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.887 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui.css - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ67:00000001","RequestPath":"/swagger/swagger-ui.css","ConnectionId":"0HNQREFC9NQ67"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.921 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/index.html - 200 null text/html;charset=utf-8 450.6937ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000002","RequestPath":"/swagger/index.html","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.889 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui-standalone-preset.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6A:00000001","RequestPath":"/swagger/swagger-ui-standalone-preset.js","ConnectionId":"0HNQREFC9NQ6A"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.887 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/index.css - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ68:00000001","RequestPath":"/swagger/index.css","ConnectionId":"0HNQREFC9NQ68"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.888 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui-bundle.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ69:00000001","RequestPath":"/swagger/swagger-ui-bundle.js","ConnectionId":"0HNQREFC9NQ69"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.895 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/index.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6B:00000001","RequestPath":"/swagger/index.js","ConnectionId":"0HNQREFC9NQ6B"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.949 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:24.948 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/swagger-ui.css
+Client IP       : ::1
+TraceId         : de95cc2ee9089bfac62f20e3c8eee11e
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ67:00000001","RequestPath":"/swagger/swagger-ui.css","ConnectionId":"0HNQREFC9NQ67"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:24.989 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000003","RequestPath":"/_framework/aspnetcore-browser-refresh.js","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.029 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:25.029 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/swagger-ui-standalone-preset.js
+Client IP       : ::1
+TraceId         : 4958085411ee853a8feafeff596735c6
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6A:00000001","RequestPath":"/swagger/swagger-ui-standalone-preset.js","ConnectionId":"0HNQREFC9NQ6A"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.266 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:25.266 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/swagger-ui.css
+HTTP Status     : 200
+Duration        : 317 ms
+TraceId         : de95cc2ee9089bfac62f20e3c8eee11e
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ67:00000001","RequestPath":"/swagger/swagger-ui.css","ConnectionId":"0HNQREFC9NQ67"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.263 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 274.5145ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000003","RequestPath":"/_framework/aspnetcore-browser-refresh.js","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.071 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:25.071 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/index.css
+Client IP       : ::1
+TraceId         : 969950bcca400239f16212276e7bb888
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ68:00000001","RequestPath":"/swagger/index.css","ConnectionId":"0HNQREFC9NQ68"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.110 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:25.110 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/swagger-ui-bundle.js
+Client IP       : ::1
+TraceId         : 0111a2caab3c60a1f8fa1e57c296b9a7
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ69:00000001","RequestPath":"/swagger/swagger-ui-bundle.js","ConnectionId":"0HNQREFC9NQ69"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.184 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:25.183 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/index.js
+Client IP       : ::1
+TraceId         : f85e5372ad6e246351f9f5e801355bb5
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6B:00000001","RequestPath":"/swagger/index.js","ConnectionId":"0HNQREFC9NQ6B"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.307 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:25.307 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/swagger-ui-standalone-preset.js
+HTTP Status     : 200
+Duration        : 277 ms
+TraceId         : 4958085411ee853a8feafeff596735c6
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6A:00000001","RequestPath":"/swagger/swagger-ui-standalone-preset.js","ConnectionId":"0HNQREFC9NQ6A"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.330 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui.css - 200 23649 text/css 443.6453ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ67:00000001","RequestPath":"/swagger/swagger-ui.css","ConnectionId":"0HNQREFC9NQ67"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.369 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000004","RequestPath":"/_vs/browserLink","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.386 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:25.385 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/index.css
+HTTP Status     : 200
+Duration        : 314 ms
+TraceId         : 969950bcca400239f16212276e7bb888
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ68:00000001","RequestPath":"/swagger/index.css","ConnectionId":"0HNQREFC9NQ68"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.488 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui-standalone-preset.js - 200 77354 text/javascript 599.186ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6A:00000001","RequestPath":"/swagger/swagger-ui-standalone-preset.js","ConnectionId":"0HNQREFC9NQ6A"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.462 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:25.462 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/index.js
+HTTP Status     : 200
+Duration        : 278 ms
+TraceId         : f85e5372ad6e246351f9f5e801355bb5
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6B:00000001","RequestPath":"/swagger/index.js","ConnectionId":"0HNQREFC9NQ6B"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.469 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:25.469 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/swagger-ui-bundle.js
+HTTP Status     : 200
+Duration        : 358 ms
+TraceId         : 0111a2caab3c60a1f8fa1e57c296b9a7
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ69:00000001","RequestPath":"/swagger/swagger-ui-bundle.js","ConnectionId":"0HNQREFC9NQ69"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.571 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/index.css - 200 152 text/css 684.5933ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ68:00000001","RequestPath":"/swagger/index.css","ConnectionId":"0HNQREFC9NQ68"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.637 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/index.js - 200 null application/javascript;charset=utf-8 741.9797ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6B:00000001","RequestPath":"/swagger/index.js","ConnectionId":"0HNQREFC9NQ6B"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.651 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/_vs/browserLink - 200 null text/javascript; charset=UTF-8 282.9884ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000004","RequestPath":"/_vs/browserLink","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.677 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/swagger-ui-bundle.js - 200 424834 text/javascript 788.9902ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ69:00000001","RequestPath":"/swagger/swagger-ui-bundle.js","ConnectionId":"0HNQREFC9NQ69"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:25.999 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/aggregated/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:26.055 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:25:26.055 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/aggregated/v1/swagger.json
+Client IP       : ::1
+TraceId         : 5a2525f948df38c7c652d6385e0d3fe6
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:26.363 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/aggregated/v1/swagger.json'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:26.493 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:26.544 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:30.722 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4134.284ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","HttpMethod":"GET","Uri":"http://localhost:5157/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:30.793 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4307.7525ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestPipelineFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","HttpMethod":"GET","Uri":"http://localhost:5157/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:30.922 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:30.965 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:30.985 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:35.048 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4042.458ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","HttpMethod":"GET","Uri":"http://localhost:5006/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5006)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:35.122 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4156.4592ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestPipelineFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","HttpMethod":"GET","Uri":"http://localhost:5006/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5006)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:35.261 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5006)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:35.298 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:35.331 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:39.450 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4092.8842ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","HttpMethod":"GET","Uri":"http://localhost:5205/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5205)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:39.521 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4223.2779ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestPipelineFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","HttpMethod":"GET","Uri":"http://localhost:5205/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5205)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:39.740 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5205)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:39.785 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:39.823 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:43.944 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4091.4315ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","HttpMethod":"GET","Uri":"http://localhost:5182/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5182)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.023 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4238.5192ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestPipelineFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","HttpMethod":"GET","Uri":"http://localhost:5182/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5182)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.237 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5182)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.299 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Write content with HTTP Response ContentType of application/json
+Properties      : {"EventId":{"Id":2,"Name":"WritingResultAsContent"},"SourceContext":"Microsoft.AspNetCore.Http.Result.ContentResult","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.360 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/aggregated/v1/swagger.json'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.413 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:25:44.413 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/aggregated/v1/swagger.json
+HTTP Status     : 200
+Duration        : 18357 ms
+TraceId         : 5a2525f948df38c7c652d6385e0d3fe6
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:25:44.498 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/aggregated/v1/swagger.json - 200 408 application/json 18499.3065ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ66:00000005","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ66"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:13.344 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://localhost:5142/swagger/aggregated/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:13.389 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 18:28:13.389 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://localhost:5142/swagger/aggregated/v1/swagger.json
+Client IP       : ::1
+TraceId         : d905038ffb85495324a1fff3f08480cb
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:13.420 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Executing endpoint 'HTTP: GET /swagger/aggregated/v1/swagger.json'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:13.446 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:13.469 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:17.636 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4108.0298ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","HttpMethod":"GET","Uri":"http://localhost:5157/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:17.712 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : HTTP request failed after 4266.2824ms
+Properties      : {"EventId":{"Id":104,"Name":"RequestPipelineFailed"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","HttpMethod":"GET","Uri":"http://localhost:5157/swagger/v1/swagger.json","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5157/swagger/v1/swagger.json"]}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:17.857 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5157/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5157)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:17.912 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:17.945 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5006/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.450 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5006/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionWaiter`1.WaitForConnectionWithTelemetryAsync(HttpRequestMessage request, HttpConnectionPool pool, Boolean async, CancellationToken requestCancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.509 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.553 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5205/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.697 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5205/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.790 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Start processing HTTP request GET http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestPipelineStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.LogicalHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.821 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Sending HTTP request GET http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"EventId":{"Id":100,"Name":"RequestStart"},"SourceContext":"System.Net.Http.HttpClient.SwaggerAggregator.ClientHandler","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C","Scope":["HTTP GET http://localhost:5182/swagger/v1/swagger.json"]}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.935 +05:30
+Level           : WRN
+Application     : API-Gateway
+Environment     : Development
+Message         : Failed to fetch downstream Swagger JSON from http://localhost:5182/swagger/v1/swagger.json
+Properties      : {"SourceContext":"API.Gateway.Services.SwaggerAggregationService","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.GetStringAsyncCore(HttpRequestMessage request, CancellationToken cancellationToken)
+   at API.Gateway.Services.SwaggerAggregationService.FetchDocumentAsync(String url, CancellationToken cancellationToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\API.Gateway\Services\SwaggerAggregationService.cs:line 194
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.966 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Write content with HTTP Response ContentType of application/json
+Properties      : {"EventId":{"Id":2,"Name":"WritingResultAsContent"},"SourceContext":"Microsoft.AspNetCore.Http.Result.ContentResult","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:18.986 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Executed endpoint 'HTTP: GET /swagger/aggregated/v1/swagger.json'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:19.008 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 18:28:19.007 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /swagger/aggregated/v1/swagger.json
+HTTP Status     : 200
+Duration        : 5618 ms
+TraceId         : d905038ffb85495324a1fff3f08480cb
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 18:28:19.030 +05:30
+Level           : INF
+Application     : API-Gateway
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://localhost:5142/swagger/aggregated/v1/swagger.json - 200 408 application/json 5686.1114ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQREFC9NQ6C:00000001","RequestPath":"/swagger/aggregated/v1/swagger.json","ConnectionId":"0HNQREFC9NQ6C"}
+
+============================================================

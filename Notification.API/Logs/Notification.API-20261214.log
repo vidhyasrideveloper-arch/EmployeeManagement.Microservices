@@ -1,0 +1,630 @@
+
+============================================================
+Timestamp       : 2026-12-14 21:30:44.677 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000007-0000-fe00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:44.676 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000009-0004-f600-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:44.832 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 170.1223ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000007-0000-fe00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:44.861 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_vs/browserLink - 200 null text/javascript; charset=UTF-8 202.7747ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000009-0004-f600-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:44.926 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000006-0002-fb00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:45.117 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 191.2705ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000006-0002-fb00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:30:48.681 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : Notification consumer failed.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 42
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.054 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000007-0006-f900-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.054 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0000-fc00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.200 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 165.1289ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000007-0006-f900-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.234 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_vs/browserLink - 200 null text/javascript; charset=UTF-8 201.6454ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0000-fc00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.281 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000a-0007-fd00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:03.431 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 150.2373ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000a-0007-fd00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:34:07.069 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : Notification consumer failed.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 42
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:09.944 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/api/v1/Notification/Health - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:09.885 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : BackgroundService failed
+Properties      : {"EventId":{"Id":9,"Name":"BackgroundServiceFaulted"},"SourceContext":"Microsoft.Extensions.Hosting.Internal.Host"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:09.947 +05:30
+Level           : FTL
+Application     : Notification.API
+Environment     : Development
+Message         : The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+Properties      : {"EventId":{"Id":10,"Name":"BackgroundServiceStoppingHost"},"SourceContext":"Microsoft.Extensions.Hosting.Internal.Host"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:09.986 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-14 21:36:09.985 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : https://localhost:44378/api/v1/Notification/Health
+Client IP       : ::1
+TraceId         : ed8e06ec4e8f3655ec3f74afccac6b02
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:09.993 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executing endpoint 'Notification.API.Controllers.NotificationController.Health (Notification.API)'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.014 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Route matched with {action = "Health", controller = "Notification"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Health() on controller Notification.API.Controllers.NotificationController (Notification.API).
+Properties      : {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"0d2b8783-57a2-4533-984d-5a6e2c4ad349","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.021 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Notification Health Check started
+Properties      : {"SourceContext":"Notification.API.Controllers.NotificationController","ActionId":"0d2b8783-57a2-4533-984d-5a6e2c4ad349","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.030 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executing OkObjectResult, writing value of type '<>f__AnonymousType2`3[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+Properties      : {"EventId":{"Id":1,"Name":"ObjectResultExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor","ActionId":"0d2b8783-57a2-4533-984d-5a6e2c4ad349","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.047 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executed action Notification.API.Controllers.NotificationController.Health (Notification.API) in 26.6568ms
+Properties      : {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.048 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executed endpoint 'Notification.API.Controllers.NotificationController.Health (Notification.API)'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.048 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-14 21:36:10.048 +05:30
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /api/v1/Notification/Health
+HTTP Status     : 200
+Duration        : 64 ms
+TraceId         : ed8e06ec4e8f3655ec3f74afccac6b02
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:10.048 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/api/v1/Notification/Health - 200 null application/json; charset=utf-8 135.2512ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000006-0002-fe00-b63f-84710c7967bb","RequestPath":"/api/v1/Notification/Health"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:23.879 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0002-fb00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:23.879 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000a-0000-fe00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:24.067 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 216.0723ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0002-fb00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:24.113 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_vs/browserLink - 200 null text/javascript; charset=UTF-8 264.9967ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000a-0000-fe00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:24.190 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000009-0006-f900-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:24.412 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 222.4054ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000009-0006-f900-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:36:27.892 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : Notification consumer failed.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 45
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:00.535 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : BackgroundService failed
+Properties      : {"EventId":{"Id":9,"Name":"BackgroundServiceFaulted"},"SourceContext":"Microsoft.Extensions.Hosting.Internal.Host"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 45
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 153
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:00.538 +05:30
+Level           : FTL
+Application     : Notification.API
+Environment     : Development
+Message         : The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+Properties      : {"EventId":{"Id":10,"Name":"BackgroundServiceStoppingHost"},"SourceContext":"Microsoft.Extensions.Hosting.Internal.Host"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 45
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 153
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:36.634 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000d-0004-f600-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:36.634 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0006-f900-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:36.787 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 173.2257ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000b-0006-f900-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:36.815 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_vs/browserLink - 200 null text/javascript; charset=UTF-8 203.3736ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000d-0004-f600-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:36.863 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000f-0004-f600-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:37.024 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 160.9218ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"4000000f-0004-f600-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-14 21:40:40.620 +05:30
+Level           : ERR
+Application     : Notification.API
+Environment     : Development
+Message         : Notification consumer failed.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, Activity connectionActivity, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at Notification.API.Consumers.EmployeeCreatedConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\vidhyaBackendevloper\Git\EmployeeManagement.Microservices\Notification.API\Consumers\EmployeeCreatedConsumer.cs:line 45
+
+============================================================

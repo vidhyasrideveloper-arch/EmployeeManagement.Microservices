@@ -1,0 +1,386 @@
+
+============================================================
+Timestamp       : 2026-12-16 03:43:01.633 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Now listening on: http://[::]:8080
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:43:01.717 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : RabbitMQ Employee Consumer started.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:43:01.762 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:43:01.765 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:43:01.768 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Content root path: /app
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:31.290 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://notification.api:8080/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQR4S467GI2:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQR4S467GI2"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:31.633 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://notification.api:8080/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 343.6272ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQR4S467GI2:00000001","RequestPath":"/swagger/v1/swagger.json","ConnectionId":"0HNQR4S467GI2"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.524 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/1.1 GET http://notification.api:8080/api/v1/Notification/Health - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.550 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP REQUEST
+============================================================
+Timestamp       : 2026-12-16 03:45:37.549 +00:00
+Level           : INFORMATION
+Application     : Employee.API
+Environment     : Development
+
+Method          : GET
+URL             : http://notification.api:8080/api/v1/Notification/Health
+Client IP       : ::ffff:172.18.0.7
+TraceId         : 8488485ac05f779bb4601a79a737af68
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.557 +00:00
+Level           : WRN
+Application     : Notification.API
+Environment     : Development
+Message         : Failed to determine the https port for redirect.
+Properties      : {"EventId":{"Id":3,"Name":"FailedToDeterminePort"},"SourceContext":"Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.566 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executing endpoint 'Notification.API.Controllers.NotificationController.Health (Notification.API)'
+Properties      : {"EventId":{"Name":"ExecutingEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.587 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Route matched with {action = "Health", controller = "Notification"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Health() on controller Notification.API.Controllers.NotificationController (Notification.API).
+Properties      : {"EventId":{"Id":102,"Name":"ControllerActionExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","ActionId":"647500cb-332d-42a1-a77e-db2e819aa68e","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.598 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Notification Health Check started
+Properties      : {"SourceContext":"Notification.API.Controllers.NotificationController","ActionId":"647500cb-332d-42a1-a77e-db2e819aa68e","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.613 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executing OkObjectResult, writing value of type '<>f__AnonymousType2`3[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+Properties      : {"EventId":{"Id":1,"Name":"ObjectResultExecuting"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor","ActionId":"647500cb-332d-42a1-a77e-db2e819aa68e","ActionName":"Notification.API.Controllers.NotificationController.Health (Notification.API)","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.653 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executed action Notification.API.Controllers.NotificationController.Health (Notification.API) in 58.8828ms
+Properties      : {"EventId":{"Id":105,"Name":"ActionExecuted"},"SourceContext":"Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.655 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Executed endpoint 'Notification.API.Controllers.NotificationController.Health (Notification.API)'
+Properties      : {"EventId":{"Id":1,"Name":"ExecutedEndpoint"},"SourceContext":"Microsoft.AspNetCore.Routing.EndpointMiddleware","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.658 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : 
+============================================================
+HTTP RESPONSE
+============================================================
+Timestamp       : 2026-12-16 03:45:37.658 +00:00
+Level           : INFORMATION
+Application     : Employee.API
+
+Method          : GET
+URL             : /api/v1/Notification/Health
+HTTP Status     : 200
+Duration        : 110 ms
+TraceId         : 8488485ac05f779bb4601a79a737af68
+============================================================
+Properties      : {"SourceContext":"Common.Middleware.Logging.RequestLoggingMiddleware","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:45:37.665 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/1.1 GET http://notification.api:8080/api/v1/Notification/Health - 200 null application/json; charset=utf-8 141.5397ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"0HNQR4S467GI3:00000001","RequestPath":"/api/v1/Notification/Health","ConnectionId":"0HNQR4S467GI3"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:08.650 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Now listening on: http://[::]:8080
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:08.814 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : RabbitMQ Employee Consumer started.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:08.849 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:08.852 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 03:47:08.855 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Content root path: /app
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:03.803 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Now listening on: http://[::]:8080
+Properties      : {"EventId":{"Id":14,"Name":"ListeningOnAddress"},"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:04.123 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Application started. Press Ctrl+C to shut down.
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:04.132 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Hosting environment: Development
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:04.143 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Content root path: /app
+Properties      : {"SourceContext":"Microsoft.Hosting.Lifetime"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 08:05:04.168 +00:00
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : RabbitMQ Employee Consumer started.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:09.354 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : User profile is available. Using 'C:\Users\vidhy\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+Properties      : {"EventId":{"Id":63,"Name":"UsingProfileAsKeyRepositoryWithDPAPI"},"SourceContext":"Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:10.453 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_vs/browserLink - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0005-fd00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:10.455 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0007-fb00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:10.475 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : RabbitMQ Employee Consumer started.
+Properties      : {"SourceContext":"Notification.API.Consumers.EmployeeCreatedConsumer"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:10.564 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 139.7667ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0007-fb00-b63f-84710c7967bb","RequestPath":"/_framework/aspnetcore-browser-refresh.js"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:11.370 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/_vs/browserLink - 200 null text/javascript; charset=UTF-8 949.4604ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000002-0005-fd00-b63f-84710c7967bb","RequestPath":"/_vs/browserLink"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:11.477 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request starting HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - null null
+Properties      : {"EventId":{"Id":1},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0005-fd00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
+
+============================================================
+Timestamp       : 2026-12-16 15:40:11.645 +05:30
+Level           : INF
+Application     : Notification.API
+Environment     : Development
+Message         : Request finished HTTP/2 GET https://localhost:44378/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 169.2901ms
+Properties      : {"EventId":{"Id":2},"SourceContext":"Microsoft.AspNetCore.Hosting.Diagnostics","RequestId":"40000004-0005-fd00-b63f-84710c7967bb","RequestPath":"/swagger/v1/swagger.json"}
+
+============================================================
