@@ -1,12 +1,32 @@
-
 name: Employee Management Microservices CI
 
-on: push
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   build-and-test:
-    name: Build and Test
+    name: Build and Test (.NET 10)
     runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: Your_Strong_Password123!
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Your_Strong_Password123! -C -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P Your_Strong_Password123! -Q 'SELECT 1'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout Repository
@@ -17,22 +37,45 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Find Solution
+      - name: Verify Solution Projects
         shell: bash
         run: |
-          SOLUTION=$(find . -maxdepth 4 -type f \( -name "*.sln" -o -name "*.slnx" \) | head -n 1)
-          if [ -z "$SOLUTION" ]; then
-            echo "Solution file not found"
-            exit 1
-          fi
-          echo "SOLUTION=$SOLUTION" >> "$GITHUB_ENV"
-          echo "Found solution: $SOLUTION"
+          dotnet sln EmployeeManagement.Microservices.slnx list
 
       - name: Restore NuGet Packages
-        run: dotnet restore "$SOLUTION"
+        shell: bash
+        run: |
+          for proj in \
+            Common.Middleware/Common.Middleware.csproj \
+            API.Gateway/API.Gateway.csproj \
+            Employee.API/Employee.API.csproj \
+            Department.API/Department.API.csproj \
+            Project.API/Project.API.csproj \
+            Notification.API/Notification.API.csproj \
+            EmployeeManagement.Tests/EmployeeManagement.Tests.csproj \
+            EmployeeManagement.IntegrationTests/EmployeeManagement.IntegrationTests.csproj; do
+            dotnet restore "$proj"
+          done
 
-      - name: Build Solution
-        run: dotnet build "$SOLUTION" -c Release --no-restore
+      - name: Build Solution (Release)
+        shell: bash
+        run: |
+          for proj in \
+            Common.Middleware/Common.Middleware.csproj \
+            API.Gateway/API.Gateway.csproj \
+            Employee.API/Employee.API.csproj \
+            Department.API/Department.API.csproj \
+            Project.API/Project.API.csproj \
+            Notification.API/Notification.API.csproj \
+            EmployeeManagement.Tests/EmployeeManagement.Tests.csproj \
+            EmployeeManagement.IntegrationTests/EmployeeManagement.IntegrationTests.csproj; do
+            dotnet build "$proj" -c Release --no-restore
+          done
 
-      - name: Run Unit and Integration Tests
-        run: dotnet test "$SOLUTION" -c Release --no-build
+      - name: Run Unit Tests
+        run: dotnet test EmployeeManagement.Tests/EmployeeManagement.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Run Integration Tests
+        env:
+          TEST_SQL_CONNECTION_TEMPLATE: "Server=localhost,1433;Database={0};User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;"
+        run: dotnet test EmployeeManagement.IntegrationTests/EmployeeManagement.IntegrationTests.csproj -c Release --no-build --verbosity normal

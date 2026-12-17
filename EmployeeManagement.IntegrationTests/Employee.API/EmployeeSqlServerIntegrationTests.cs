@@ -6,22 +6,17 @@ using Microsoft.EntityFrameworkCore;
 namespace EmployeeManagement.IntegrationTests.EmployeeApi;
 
 /// <summary>
-/// Real SQL Server LocalDB integration test verifying EF Core migrations and CRUD queries.
+/// Real SQL Server integration test verifying EF Core migrations and CRUD queries.
 /// Uses an isolated temporary database that is deleted after the test completes.
 /// </summary>
 public class EmployeeSqlServerIntegrationTests
 {
     [Fact]
-    public async Task SqlServerLocalDb_MigrateAndExecuteCrud_SucceedsAndCleansUp()
+    public async Task SqlServer_MigrateAndExecuteCrud_SucceedsAndCleansUp()
     {
         // Arrange
         var dbName = $"EmployeeIntegrationTest_{Guid.NewGuid():N}";
-        var connectionString =
-            $"Server=(localdb)\\MSSQLLocalDB;Database={dbName};Trusted_Connection=True;TrustServerCertificate=True;";
-
-        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-            .UseSqlServer(connectionString)
-            .Options;
+        var options = SqlServerTestHelper.CreateOptions<ApplicationDbContext>(dbName);
 
         await using var context = new ApplicationDbContext(options);
 
@@ -60,7 +55,7 @@ public class EmployeeSqlServerIntegrationTests
         }
         finally
         {
-            await context.Database.EnsureDeletedAsync();
+            await SqlServerTestHelper.TryEnsureDeletedAsync(context);
         }
     }
 }

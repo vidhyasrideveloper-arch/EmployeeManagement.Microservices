@@ -21,10 +21,6 @@
     <Project Path="EmployeeManagement.IntegrationTests/EmployeeManagement.IntegrationTests.csproj" />
     <Project Path="EmployeeManagement.Tests/EmployeeManagement.Tests.csproj" />
   </Folder>
-  <Project Path="../Department.API.Tests/Department.API.Tests.csproj" Id="2430e184-0eb3-4572-a8ae-0bc634c0a653" />
-  <Project Path="../Employee.API.Tests/Employee.API.Tests.csproj" Id="db9d03ac-ab53-4fa9-a306-62a35af27b0c" />
-  <Project Path="../Notification.API.Tests/Notification.API.Tests.csproj" Id="7f2ade8b-3d2d-4342-b6e4-552944fb8b80" />
-  <Project Path="../Project.API.Tests/Project.API.Tests.csproj" Id="eca97a69-9b21-45ca-97a2-2958e6f6fd98" />
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

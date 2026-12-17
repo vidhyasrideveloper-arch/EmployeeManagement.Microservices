@@ -6,22 +6,17 @@ using Project.API.Repositories;
 namespace EmployeeManagement.IntegrationTests.ProjectApi;
 
 /// <summary>
-/// Real SQL Server LocalDB integration test verifying ProjectDbContext migrations and CRUD queries.
+/// Real SQL Server integration test verifying ProjectDbContext migrations and CRUD queries.
 /// Uses an isolated temporary database that is deleted after the test completes.
 /// </summary>
 public class ProjectSqlServerIntegrationTests
 {
     [Fact]
-    public async Task SqlServerLocalDb_MigrateAndExecuteCrud_SucceedsAndCleansUp()
+    public async Task SqlServer_MigrateAndExecuteCrud_SucceedsAndCleansUp()
     {
         // Arrange
         var dbName = $"ProjectIntegrationTest_{Guid.NewGuid():N}";
-        var connectionString =
-            $"Server=(localdb)\\MSSQLLocalDB;Database={dbName};Trusted_Connection=True;TrustServerCertificate=True;";
-
-        var options = new DbContextOptionsBuilder<ProjectDbContext>()
-            .UseSqlServer(connectionString)
-            .Options;
+        var options = SqlServerTestHelper.CreateOptions<ProjectDbContext>(dbName);
 
         await using var context = new ProjectDbContext(options);
 
@@ -60,7 +55,7 @@ public class ProjectSqlServerIntegrationTests
         }
         finally
         {
-            await context.Database.EnsureDeletedAsync();
+            await SqlServerTestHelper.TryEnsureDeletedAsync(context);
         }
     }
 }

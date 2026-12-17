@@ -6,22 +6,17 @@ using Microsoft.EntityFrameworkCore;
 namespace EmployeeManagement.IntegrationTests.DepartmentApi;
 
 /// <summary>
-/// Real SQL Server LocalDB integration test verifying DepartmentDbContext migrations and CRUD queries.
+/// Real SQL Server integration test verifying DepartmentDbContext migrations and CRUD queries.
 /// Uses an isolated temporary database that is deleted after the test completes.
 /// </summary>
 public class DepartmentSqlServerIntegrationTests
 {
     [Fact]
-    public async Task SqlServerLocalDb_MigrateAndExecuteCrud_SucceedsAndCleansUp()
+    public async Task SqlServer_MigrateAndExecuteCrud_SucceedsAndCleansUp()
     {
         // Arrange
         var dbName = $"DepartmentIntegrationTest_{Guid.NewGuid():N}";
-        var connectionString =
-            $"Server=(localdb)\\MSSQLLocalDB;Database={dbName};Trusted_Connection=True;TrustServerCertificate=True;";
-
-        var options = new DbContextOptionsBuilder<DepartmentDbContext>()
-            .UseSqlServer(connectionString)
-            .Options;
+        var options = SqlServerTestHelper.CreateOptions<DepartmentDbContext>(dbName);
 
         await using var context = new DepartmentDbContext(options);
 
@@ -61,7 +56,7 @@ public class DepartmentSqlServerIntegrationTests
         }
         finally
         {
-            await context.Database.EnsureDeletedAsync();
+            await SqlServerTestHelper.TryEnsureDeletedAsync(context);
         }
     }
 }
