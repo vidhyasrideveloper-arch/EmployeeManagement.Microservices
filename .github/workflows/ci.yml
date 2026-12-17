@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         include:
           - image: employee-api
@@ -121,6 +121,10 @@ jobs:
             exit 1
           fi
           normalized_user=$(echo "$DOCKERHUB_USERNAME" | tr '[:upper:]' '[:lower:]' | xargs)
+          if ! [[ "$normalized_user" =~ ^[a-z0-9]{4,30}$ ]]; then
+            echo "::error::DOCKERHUB_USERNAME must be a valid Docker Hub username (4-30 alphanumeric chars, e.g. vidhygunasekar), not an email address."
+            exit 1
+          fi
           echo "username=$normalized_user" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
@@ -145,3 +149,37 @@ jobs:
             ${{ steps.dockerhub.outputs.username }}/${{ matrix.image }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+  trigger-render-deploy:
+    name: Trigger Render Deployment
+    needs: docker-build-and-push
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deploy Hooks (if configured)
+        shell: bash
+        env:
+          HOOK_EMPLOYEE: ${{ secrets.RENDER_DEPLOY_HOOK_EMPLOYEE_API }}
+          HOOK_DEPARTMENT: ${{ secrets.RENDER_DEPLOY_HOOK_DEPARTMENT_API }}
+          HOOK_PROJECT: ${{ secrets.RENDER_DEPLOY_HOOK_PROJECT_API }}
+          HOOK_NOTIFICATION: ${{ secrets.RENDER_DEPLOY_HOOK_NOTIFICATION_API }}
+          HOOK_GATEWAY: ${{ secrets.RENDER_DEPLOY_HOOK_API_GATEWAY }}
+        run: |
+          trigger_hook() {
+            local name="$1"
+            local url="$2"
+            if [ -n "$url" ]; then
+              echo "Triggering Render deploy for $name..."
+              curl -fsS -X POST "$url" >/dev/null
+              echo "Triggered $name successfully."
+            else
+              echo "::notice::Skipping $name deploy hook (GitHub Secret not configured)."
+            fi
+          }
+
+          trigger_hook "employee-api" "$HOOK_EMPLOYEE"
+          trigger_hook "department-api" "$HOOK_DEPARTMENT"
+          trigger_hook "project-api" "$HOOK_PROJECT"
+          trigger_hook "notification-api" "$HOOK_NOTIFICATION"
+          trigger_hook "api-gateway" "$HOOK_GATEWAY"
