@@ -11,6 +11,7 @@ using Employee.API.Services;
 using Employee.API.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
@@ -189,16 +190,53 @@ var app = builder.Build();
 
 //app.UseMiddleware<GlobalExceptionMiddleware>();
 
-// Apply EF Core migrations for relational SQL Server connections without blocking startup if unreachable
+// Log safe SQL Server target diagnostics without credentials, and apply EF Core migrations if reachable
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (!string.IsNullOrWhiteSpace(connectionString) &&
-    !connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase))
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
-    if (dbContext.Database.IsRelational())
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        logger.LogError(
+            "ConnectionStrings:DefaultConnection is missing in Environment={Environment}. Set ConnectionStrings__DefaultConnection in environment variables.",
+            app.Environment.EnvironmentName);
+    }
+    else
+    {
+        try
+        {
+            var csb = new SqlConnectionStringBuilder(connectionString);
+            logger.LogInformation(
+                "SQL Server target configured for Employee.API ({Environment}): DataSource={DataSource}, Database={Database}, Encrypt={Encrypt}, TrustServerCertificate={TrustServerCertificate}, ConnectTimeout={ConnectTimeout}s",
+                app.Environment.EnvironmentName,
+                csb.DataSource,
+                csb.InitialCatalog,
+                csb.Encrypt,
+                csb.TrustServerCertificate,
+                csb.ConnectTimeout);
+
+            if (!app.Environment.IsDevelopment() &&
+                (csb.DataSource.Contains("(localdb)", StringComparison.OrdinalIgnoreCase) ||
+                 csb.DataSource.Contains("localhost", StringComparison.OrdinalIgnoreCase) ||
+                 csb.DataSource.StartsWith("127.0.0.1", StringComparison.OrdinalIgnoreCase)))
+            {
+                logger.LogError(
+                    "Invalid SQL Server DataSource '{DataSource}' for {Environment}. Set ConnectionStrings__DefaultConnection to a reachable remote SQL Server hostname.",
+                    csb.DataSource,
+                    app.Environment.EnvironmentName);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "ConnectionStrings:DefaultConnection has an invalid format for Employee.API.");
+        }
+    }
+
+    if (!string.IsNullOrWhiteSpace(connectionString) &&
+        !connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase) &&
+        dbContext.Database.IsRelational())
     {
         const int maxAttempts = 5;
         for (var attempt = 1; attempt <= maxAttempts; attempt++)

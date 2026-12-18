@@ -207,17 +207,55 @@ namespace Employee.API.Controllers
 
         private ApiException CreateDatabaseUnavailableException(Exception ex, string operation)
         {
+            var sqlEx = FindSqlException(ex);
+            var reason = DescribeSqlFailure(sqlEx);
+
             _logger.LogError(
                 ex,
-                "Database unavailable during {Operation}. TraceId: {TraceId}, InnerException: {InnerMessage}",
+                "Database unavailable during {Operation}. Reason: {FailureReason}, SqlErrorNumber: {SqlErrorNumber}, SqlState: {SqlState}, SqlServer: {SqlServer}, TraceId: {TraceId}, InnerError: {InnerError}",
                 operation,
+                reason,
+                sqlEx?.Number,
+                sqlEx?.State,
+                sqlEx?.Server,
                 HttpContext?.TraceIdentifier,
-                ex.InnerException?.Message);
+                sqlEx?.InnerException?.Message ?? ex.InnerException?.Message);
 
             return new ApiException(
                 "Database service is currently unavailable. Please try again later.",
                 StatusCodes.Status503ServiceUnavailable,
                 "DATABASE_UNAVAILABLE");
+        }
+
+        private static SqlException? FindSqlException(Exception ex)
+        {
+            for (Exception? current = ex; current is not null; current = current.InnerException)
+            {
+                if (current is SqlException sqlEx)
+                {
+                    return sqlEx;
+                }
+            }
+
+            return null;
+        }
+
+        private static string DescribeSqlFailure(SqlException? sqlEx)
+        {
+            if (sqlEx is null)
+            {
+                return "Transient database execution failure";
+            }
+
+            return sqlEx.Number switch
+            {
+                18456 => "SQL authentication failed (check database username/password)",
+                18452 => "Untrusted domain login (Windows auth is not supported in Linux containers)",
+                4060 => "Cannot open requested database (check Database name and user permissions)",
+                258 or -2 => "TCP connection timed out (check remote public hostname, port 1433, or firewall rules)",
+                53 or 64 or 40 => "SQL Server network unreachable or connection dropped by remote firewall",
+                _ => $"SQL Server error {sqlEx.Number}"
+            };
         }
     }
 }

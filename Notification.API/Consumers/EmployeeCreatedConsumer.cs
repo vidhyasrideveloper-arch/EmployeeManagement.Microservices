@@ -15,20 +15,34 @@ namespace Notification.API.Consumers
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly IConfiguration _configuration;
         private readonly ILogger<EmployeeCreatedConsumer> _logger;
+        private readonly IHostEnvironment? _hostEnvironment;
 
         public EmployeeCreatedConsumer(
             IServiceScopeFactory scopeFactory,
             IConfiguration configuration,
-            ILogger<EmployeeCreatedConsumer> logger)
+            ILogger<EmployeeCreatedConsumer> logger,
+            IHostEnvironment? hostEnvironment = null)
         {
             _scopeFactory = scopeFactory;
             _configuration = configuration;
             _logger = logger;
+            _hostEnvironment = hostEnvironment;
         }
 
         protected override async Task ExecuteAsync(
             CancellationToken stoppingToken)
         {
+            var (factory, targetSummary) = CreateConnectionFactory();
+            if (factory == null)
+            {
+                _logger.LogWarning(
+                    "RabbitMQ is not configured for Environment={Environment}. Set RabbitMQ__Uri (or RabbitMQ__HostName, RabbitMQ__Port, RabbitMQ__UserName, RabbitMQ__Password, RabbitMQ__VirtualHost) to enable notifications. Consumer is idle.",
+                    _hostEnvironment?.EnvironmentName ?? "Production");
+                return;
+            }
+
+            var retryDelaySeconds = 10;
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 IConnection? connection = null;
@@ -36,18 +50,6 @@ namespace Notification.API.Consumers
 
                 try
                 {
-                    var settings = _configuration.GetSection("RabbitMQ");
-                    var factory = new ConnectionFactory
-                    {
-                        HostName = settings["HostName"] ?? "localhost",
-                        Port = settings.GetValue<int>("Port", 5672),
-                        UserName = settings["UserName"] ?? "guest",
-                        Password = settings["Password"] ?? "guest",
-                        VirtualHost = settings["VirtualHost"] ?? "/",
-                        AutomaticRecoveryEnabled = true
-                    };
-
-
                     connection =
                         await factory.CreateConnectionAsync(stoppingToken);
 
@@ -125,8 +127,11 @@ namespace Notification.API.Consumers
                         consumer: consumer,
                         cancellationToken: stoppingToken);
 
+                    retryDelaySeconds = 10;
+
                     _logger.LogInformation(
-                        "RabbitMQ Employee Consumer started.");
+                        "RabbitMQ Employee Consumer started ({Target}).",
+                        targetSummary);
 
                     await Task.Delay(
                         Timeout.Infinite,
@@ -143,7 +148,9 @@ namespace Notification.API.Consumers
                 {
                     _logger.LogWarning(
                         ex,
-                        "RabbitMQ connection unavailable. Retrying in 10 seconds...");
+                        "RabbitMQ connection unavailable ({Target}). Retrying in {RetrySeconds} seconds...",
+                        targetSummary,
+                        retryDelaySeconds);
                 }
                 finally
                 {
@@ -160,7 +167,8 @@ namespace Notification.API.Consumers
 
                 try
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+                    await Task.Delay(TimeSpan.FromSeconds(retryDelaySeconds), stoppingToken);
+                    retryDelaySeconds = Math.Min(retryDelaySeconds * 2, 60);
                 }
                 catch (OperationCanceledException)
                     when (stoppingToken.IsCancellationRequested)
@@ -168,6 +176,79 @@ namespace Notification.API.Consumers
                     break;
                 }
             }
+        }
+
+        private (ConnectionFactory? Factory, string TargetSummary) CreateConnectionFactory()
+        {
+            var settings = _configuration.GetSection("RabbitMQ");
+            var rawUri = settings["Uri"]
+                ?? settings["Url"]
+                ?? settings["ConnectionString"]
+                ?? _configuration.GetConnectionString("RabbitMQ");
+
+            if (!string.IsNullOrWhiteSpace(rawUri))
+            {
+                if (!Uri.TryCreate(rawUri.Trim(), UriKind.Absolute, out var uri) ||
+                    (!string.Equals(uri.Scheme, "amqp", StringComparison.OrdinalIgnoreCase) &&
+                     !string.Equals(uri.Scheme, "amqps", StringComparison.OrdinalIgnoreCase)))
+                {
+                    _logger.LogError(
+                        "Configured RabbitMQ URI has an invalid format. Expected amqp:// or amqps:// scheme.");
+                    return (null, "invalid-uri");
+                }
+
+                var uriFactory = new ConnectionFactory
+                {
+                    Uri = uri,
+                    AutomaticRecoveryEnabled = true,
+                    RequestedConnectionTimeout = TimeSpan.FromSeconds(15)
+                };
+
+                var effectivePort = uri.Port > 0
+                    ? uri.Port
+                    : (string.Equals(uri.Scheme, "amqps", StringComparison.OrdinalIgnoreCase) ? 5671 : 5672);
+
+                return (uriFactory, $"{uri.Host}:{effectivePort} (TLS={string.Equals(uri.Scheme, "amqps", StringComparison.OrdinalIgnoreCase)})");
+            }
+
+            var hostName = settings["HostName"];
+            var isDevelopment = _hostEnvironment?.IsDevelopment() ?? false;
+
+            if (string.IsNullOrWhiteSpace(hostName))
+            {
+                if (!isDevelopment)
+                {
+                    return (null, "unconfigured");
+                }
+
+                hostName = "localhost";
+            }
+
+            var port = settings.GetValue<int>("Port", 5672);
+            var useSsl = settings.GetValue<bool>("UseSsl") || port == 5671;
+            var virtualHost = settings["VirtualHost"] ?? "/";
+
+            var hostFactory = new ConnectionFactory
+            {
+                HostName = hostName.Trim(),
+                Port = port,
+                UserName = settings["UserName"] ?? "guest",
+                Password = settings["Password"] ?? "guest",
+                VirtualHost = virtualHost,
+                AutomaticRecoveryEnabled = true,
+                RequestedConnectionTimeout = TimeSpan.FromSeconds(15)
+            };
+
+            if (useSsl)
+            {
+                hostFactory.Ssl = new SslOption
+                {
+                    Enabled = true,
+                    ServerName = hostName.Trim()
+                };
+            }
+
+            return (hostFactory, $"{hostName.Trim()}:{port}{virtualHost} (TLS={useSsl})");
         }
     }
 }
