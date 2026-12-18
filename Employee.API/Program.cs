@@ -190,7 +190,7 @@ var app = builder.Build();
 
 //app.UseMiddleware<GlobalExceptionMiddleware>();
 
-// Log safe SQL Server target diagnostics without credentials, and apply EF Core migrations if reachable
+// Log safe SQL Server target diagnostics without credentials, and verify connectivity / controlled migrations
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 {
     using var scope = app.Services.CreateScope();
@@ -199,15 +199,36 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
     if (string.IsNullOrWhiteSpace(connectionString))
     {
-        logger.LogError(
-            "ConnectionStrings:DefaultConnection is missing in Environment={Environment}. Set ConnectionStrings__DefaultConnection in environment variables.",
-            app.Environment.EnvironmentName);
+        const string missingMessage =
+            "ConnectionStrings:DefaultConnection is missing. Set ConnectionStrings__DefaultConnection in environment variables.";
+        logger.LogError("{Message} Environment={Environment}", missingMessage, app.Environment.EnvironmentName);
+
+        if (app.Environment.IsProduction())
+        {
+            throw new InvalidOperationException(missingMessage);
+        }
     }
     else
     {
+        SqlConnectionStringBuilder csb;
         try
         {
-            var csb = new SqlConnectionStringBuilder(connectionString);
+            csb = new SqlConnectionStringBuilder(connectionString);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "ConnectionStrings:DefaultConnection has an invalid format for Employee.API.");
+            if (app.Environment.IsProduction())
+            {
+                throw new InvalidOperationException(
+                    "ConnectionStrings:DefaultConnection has an invalid format. Check ConnectionStrings__DefaultConnection.",
+                    ex);
+            }
+            csb = null!;
+        }
+
+        if (csb != null)
+        {
             logger.LogInformation(
                 "SQL Server target configured for Employee.API ({Environment}): DataSource={DataSource}, Database={Database}, Encrypt={Encrypt}, TrustServerCertificate={TrustServerCertificate}, ConnectTimeout={ConnectTimeout}s",
                 app.Environment.EnvironmentName,
@@ -217,44 +238,88 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
                 csb.TrustServerCertificate,
                 csb.ConnectTimeout);
 
-            if (!app.Environment.IsDevelopment() &&
-                (csb.DataSource.Contains("(localdb)", StringComparison.OrdinalIgnoreCase) ||
-                 csb.DataSource.Contains("localhost", StringComparison.OrdinalIgnoreCase) ||
-                 csb.DataSource.StartsWith("127.0.0.1", StringComparison.OrdinalIgnoreCase)))
-            {
-                logger.LogError(
-                    "Invalid SQL Server DataSource '{DataSource}' for {Environment}. Set ConnectionStrings__DefaultConnection to a reachable remote SQL Server hostname.",
-                    csb.DataSource,
-                    app.Environment.EnvironmentName);
-            }
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "ConnectionStrings:DefaultConnection has an invalid format for Employee.API.");
-        }
-    }
+            var dataSourceHost = csb.DataSource.Split(',')[0].Trim();
+            var isLocalTarget =
+                csb.DataSource.Contains("(localdb)", StringComparison.OrdinalIgnoreCase) ||
+                dataSourceHost.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                dataSourceHost.StartsWith("127.0.0.1", StringComparison.OrdinalIgnoreCase);
+            var isInternalDatabaseAspHost =
+                dataSourceHost.EndsWith(".databaseasp.net", StringComparison.OrdinalIgnoreCase) &&
+                !dataSourceHost.EndsWith(".public.databaseasp.net", StringComparison.OrdinalIgnoreCase);
 
-    if (!string.IsNullOrWhiteSpace(connectionString) &&
-        !connectionString.Contains("(localdb)", StringComparison.OrdinalIgnoreCase) &&
-        dbContext.Database.IsRelational())
-    {
-        const int maxAttempts = 5;
-        for (var attempt = 1; attempt <= maxAttempts; attempt++)
-        {
-            try
+            if (!app.Environment.IsDevelopment() && (isLocalTarget || isInternalDatabaseAspHost))
             {
-                dbContext.Database.Migrate();
-                logger.LogInformation("Database migration succeeded for Employee.API.");
-                break;
+                var invalidHostReason = isInternalDatabaseAspHost
+                    ? $"Invalid internal SQL Server host '{csb.DataSource}' for {app.Environment.EnvironmentName}. Use Remote Access host (for example, db88853.public.databaseasp.net) with Encrypt=True;TrustServerCertificate=True."
+                    : $"Invalid local SQL Server DataSource '{csb.DataSource}' for {app.Environment.EnvironmentName}. Set ConnectionStrings__DefaultConnection to a reachable remote SQL Server hostname.";
+
+                logger.LogError("{Reason}", invalidHostReason);
+
+                if (app.Environment.IsProduction())
+                {
+                    throw new InvalidOperationException(invalidHostReason);
+                }
             }
-            catch (Exception ex) when (attempt < maxAttempts)
+
+            if (dbContext.Database.IsRelational() && !isLocalTarget)
             {
-                logger.LogWarning(ex, "Waiting for SQL Server to become ready (attempt {Attempt}/{MaxAttempts})...", attempt, maxAttempts);
-                Thread.Sleep(TimeSpan.FromSeconds(3));
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Database migration failed for Employee.API after {MaxAttempts} attempts. Check ConnectionStrings__DefaultConnection and firewall rules.", maxAttempts);
+                var runMigrationsOnStartup =
+                    builder.Configuration.GetValue<bool?>("Database:RunMigrationsOnStartup")
+                    ?? app.Environment.IsDevelopment();
+
+                try
+                {
+                    if (runMigrationsOnStartup)
+                    {
+                        logger.LogInformation(
+                            "Applying EF Core migrations on startup for DataSource={DataSource}, Database={Database}...",
+                            csb.DataSource,
+                            csb.InitialCatalog);
+                        dbContext.Database.Migrate();
+                        logger.LogInformation(
+                            "MigrationStatus=Succeeded for DataSource={DataSource}, Database={Database}.",
+                            csb.DataSource,
+                            csb.InitialCatalog);
+                    }
+                    else if (dbContext.Database.CanConnect())
+                    {
+                        var pendingCount = dbContext.Database.GetPendingMigrations().Count();
+                        logger.LogInformation(
+                            "ConnectionStatus=Connected, MigrationStatus={MigrationStatus}, PendingMigrations={PendingMigrations} for DataSource={DataSource}, Database={Database}.",
+                            pendingCount == 0 ? "UpToDate" : "Pending",
+                            pendingCount,
+                            csb.DataSource,
+                            csb.InitialCatalog);
+                    }
+                    else
+                    {
+                        logger.LogError(
+                            "ConnectionStatus=Failed, MigrationStatus=Skipped for DataSource={DataSource}, Database={Database}. CanConnect() returned false.",
+                            csb.DataSource,
+                            csb.InitialCatalog);
+                    }
+                }
+                catch (SqlException sqlEx)
+                {
+                    logger.LogError(
+                        sqlEx,
+                        "ConnectionStatus=Failed, MigrationStatus={MigrationStatus}, SqlErrorNumber={SqlErrorNumber}, DataSource={DataSource}, Database={Database}, InnerError={InnerError}",
+                        runMigrationsOnStartup ? "Failed" : "NotChecked",
+                        sqlEx.Number,
+                        csb.DataSource,
+                        csb.InitialCatalog,
+                        sqlEx.InnerException?.Message ?? "None");
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(
+                        ex,
+                        "ConnectionStatus=Failed, MigrationStatus={MigrationStatus}, DataSource={DataSource}, Database={Database}, InnerError={InnerError}",
+                        runMigrationsOnStartup ? "Failed" : "NotChecked",
+                        csb.DataSource,
+                        csb.InitialCatalog,
+                        ex.InnerException?.Message ?? "None");
+                }
             }
         }
     }
