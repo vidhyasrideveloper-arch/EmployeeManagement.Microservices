@@ -86,8 +86,15 @@ builder.Services
             };
     });
 
-// 4. Authorization
+// 4. Authorization & CORS
 builder.Services.AddAuthorization();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowSwaggerAndClients", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 
 // 5. Swagger with JWT Bearer
 builder.Services.AddEndpointsApiExplorer();
@@ -145,7 +152,12 @@ app.UseForwardedHeaders();
 
 app.UseCommonMiddleware("API-Gateway");
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
+app.UseCors("AllowSwaggerAndClients");
 
 // Enable Swagger UI & Aggregation in Development and Production
 app.UseSwagger();

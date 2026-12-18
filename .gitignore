@@ -7,3 +7,13 @@ obj/
 TestResults/
 *.user
 *.suo
+secrets.json
+**/secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.*.Local.json
+.env
+.env.*
+Logs/
+**/Logs/
+*.log

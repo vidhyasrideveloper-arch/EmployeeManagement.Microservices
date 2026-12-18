@@ -83,6 +83,13 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowSwaggerAndClients", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
@@ -223,7 +230,13 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseCommonMiddleware();
-app.UseHttpsRedirection();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
+app.UseCors("AllowSwaggerAndClients");
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,12 +1,16 @@
-﻿
+
 using Asp.Versioning;
+using Common.Middleware.Exceptions;
 using Employee.API.Data;
 using Employee.API.DTOs;
 using Employee.API.Models;
 using Employee.API.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Employee.API.Controllers
 {
@@ -18,15 +22,18 @@ namespace Employee.API.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IPasswordHasher<JwtUser> _passwordHasher;
         private readonly IJwtTokenService _jwtTokenService;
+        private readonly ILogger<AuthController> _logger;
 
         public AuthController(
             ApplicationDbContext context,
             IPasswordHasher<JwtUser> passwordHasher,
-            IJwtTokenService jwtTokenService)
+            IJwtTokenService jwtTokenService,
+            ILogger<AuthController>? logger = null)
         {
             _context = context;
             _passwordHasher = passwordHasher;
             _jwtTokenService = jwtTokenService;
+            _logger = logger ?? NullLogger<AuthController>.Instance;
         }
 
         // REGISTER
@@ -45,21 +52,6 @@ namespace Employee.API.Controllers
                 });
             }
 
-            var email = request.Email.Trim().ToLowerInvariant();
-            var username = request.UserName.Trim();
-
-            var exists = await _context.JwtUsers
-                .AnyAsync(x => x.Email == email ||
-                               x.UserName == username);
-
-            if (exists)
-            {
-                return Conflict(new
-                {
-                    message = "Email or username already exists."
-                });
-            }
-
             // Public registration only allows User role.
             if (!string.IsNullOrWhiteSpace(request.Role) &&
                 !string.Equals(
@@ -73,30 +65,72 @@ namespace Employee.API.Controllers
                 });
             }
 
-            var user = new JwtUser
+            var email = request.Email.Trim().ToLowerInvariant();
+            var username = request.UserName.Trim();
+            var normalizedUsername = username.ToLowerInvariant();
+
+            try
             {
-                UserName = username,
-                Email = email,
-                Role = "User",
-                IsActive = true
-            };
+                var exists = await _context.JwtUsers
+                    .AnyAsync(x => x.Email == email ||
+                                   x.UserName.ToLower() == normalizedUsername);
 
-            user.PasswordHash = _passwordHasher.HashPassword(
-                user,
-                request.Password);
+                if (exists)
+                {
+                    return Conflict(new
+                    {
+                        message = "Email or username already exists."
+                    });
+                }
 
-            _context.JwtUsers.Add(user);
+                var user = new JwtUser
+                {
+                    UserName = username,
+                    Email = email,
+                    Role = "User",
+                    IsActive = true
+                };
 
-            await _context.SaveChangesAsync();
+                user.PasswordHash = _passwordHasher.HashPassword(
+                    user,
+                    request.Password);
 
-            return Ok(new
+                _context.JwtUsers.Add(user);
+
+                await _context.SaveChangesAsync();
+
+                _logger.LogInformation(
+                    "User registered successfully. UserId: {UserId}, TraceId: {TraceId}",
+                    user.UserId,
+                    HttpContext?.TraceIdentifier);
+
+                return Ok(new
+                {
+                    message = "Registration successful.",
+                    userId = user.UserId,
+                    user.UserName,
+                    user.Email,
+                    user.Role
+                });
+            }
+            catch (DbUpdateException ex)
+                when (ex.InnerException is SqlException sqlEx &&
+                      (sqlEx.Number == 2601 || sqlEx.Number == 2627))
             {
-                message = "Registration successful.",
-                userId = user.UserId,
-                user.UserName,
-                user.Email,
-                user.Role
-            });
+                _logger.LogWarning(
+                    ex,
+                    "Duplicate registration rejected by database constraint. TraceId: {TraceId}",
+                    HttpContext?.TraceIdentifier);
+
+                return Conflict(new
+                {
+                    message = "Email or username already exists."
+                });
+            }
+            catch (Exception ex) when (ex is RetryLimitExceededException || ex is SqlException)
+            {
+                throw CreateDatabaseUnavailableException(ex, "user registration");
+            }
         }
 
         // LOGIN
@@ -116,52 +150,74 @@ namespace Employee.API.Controllers
 
             var email = request.Email.Trim().ToLowerInvariant();
 
-            var user = await _context.JwtUsers
-                .FirstOrDefaultAsync(x => x.Email == email);
-
-            if (user == null || !user.IsActive)
+            try
             {
-                return Unauthorized(new
+                var user = await _context.JwtUsers
+                    .FirstOrDefaultAsync(x => x.Email == email);
+
+                if (user == null || !user.IsActive)
                 {
-                    message = "Invalid email or password."
-                });
-            }
+                    return Unauthorized(new
+                    {
+                        message = "Invalid email or password."
+                    });
+                }
 
-            var result = _passwordHasher.VerifyHashedPassword(
-                user,
-                user.PasswordHash,
-                request.Password);
-
-            if (result == PasswordVerificationResult.Failed)
-            {
-                return Unauthorized(new
-                {
-                    message = "Invalid email or password."
-                });
-            }
-
-            // Rehash password if the hasher indicates it is needed.
-            if (result == PasswordVerificationResult.SuccessRehashNeeded)
-            {
-                user.PasswordHash = _passwordHasher.HashPassword(
+                var result = _passwordHasher.VerifyHashedPassword(
                     user,
+                    user.PasswordHash,
                     request.Password);
 
-                await _context.SaveChangesAsync();
+                if (result == PasswordVerificationResult.Failed)
+                {
+                    return Unauthorized(new
+                    {
+                        message = "Invalid email or password."
+                    });
+                }
+
+                // Rehash password if the hasher indicates it is needed.
+                if (result == PasswordVerificationResult.SuccessRehashNeeded)
+                {
+                    user.PasswordHash = _passwordHasher.HashPassword(
+                        user,
+                        request.Password);
+
+                    await _context.SaveChangesAsync();
+                }
+
+                var token = _jwtTokenService.GenerateToken(user);
+
+                return Ok(new
+                {
+                    message = "Login successful.",
+                    accessToken = token,
+                    tokenType = "Bearer",
+                    userId = user.UserId,
+                    user.UserName,
+                    user.Email,
+                    user.Role
+                });
             }
-
-            var token = _jwtTokenService.GenerateToken(user);
-
-            return Ok(new
+            catch (Exception ex) when (ex is RetryLimitExceededException || ex is SqlException)
             {
-                message = "Login successful.",
-                accessToken = token,
-                tokenType = "Bearer",
-                userId = user.UserId,
-                user.UserName,
-                user.Email,
-                user.Role
-            });
+                throw CreateDatabaseUnavailableException(ex, "user login");
+            }
+        }
+
+        private ApiException CreateDatabaseUnavailableException(Exception ex, string operation)
+        {
+            _logger.LogError(
+                ex,
+                "Database unavailable during {Operation}. TraceId: {TraceId}, InnerException: {InnerMessage}",
+                operation,
+                HttpContext?.TraceIdentifier,
+                ex.InnerException?.Message);
+
+            return new ApiException(
+                "Database service is currently unavailable. Please try again later.",
+                StatusCodes.Status503ServiceUnavailable,
+                "DATABASE_UNAVAILABLE");
         }
     }
 }

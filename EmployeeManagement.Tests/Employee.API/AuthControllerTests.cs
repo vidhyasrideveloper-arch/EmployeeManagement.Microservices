@@ -211,4 +211,38 @@ public class AuthControllerTests
         // Assert
         Assert.IsType<BadRequestObjectResult>(result);
     }
+
+    [Fact]
+    public async Task Register_DuplicateUsernameDifferentCase_ReturnsConflict()
+    {
+        // Arrange
+        await using var context = CreateInMemoryContext();
+        context.JwtUsers.Add(new JwtUser
+        {
+            UserName = "Vidhya",
+            Email = "first@example.com",
+            PasswordHash = "hash",
+            Role = "User"
+        });
+        await context.SaveChangesAsync();
+
+        var controller = new AuthController(
+            context,
+            new PasswordHasher<JwtUser>(),
+            new Mock<IJwtTokenService>().Object);
+
+        var request = new RegisterRequestDto
+        {
+            UserName = "vidhya",
+            Email = "second@example.com",
+            Password = "Password@123",
+            Role = "User"
+        };
+
+        // Act
+        var result = await controller.Register(request);
+
+        // Assert
+        Assert.IsType<ConflictObjectResult>(result);
+    }
 }
